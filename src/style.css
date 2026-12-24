@@ -1,0 +1,213 @@
+:root {
+  --abyss: #0b1030;
+  --paper: #fff1dc;
+  --gold: #ffc27a;
+  --ember: #f2875a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--abyss);
+  color: var(--paper);
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  cursor: crosshair;
+  outline: none;
+}
+
+#scene:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.mark,
+.hint {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0;
+  animation: rise 2.4s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+}
+
+.mark {
+  top: clamp(1.5rem, 5vh, 3.5rem);
+  left: clamp(1.5rem, 5vw, 4rem);
+  animation-delay: 0.6s;
+}
+
+.mark h1 {
+  font-family: 'Italiana', serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.5vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 28px rgba(255, 194, 122, 0.3), 0 2px 18px rgba(6, 9, 32, 0.6);
+}
+
+.mark p,
+.hint p {
+  font-family: 'Azeret Mono', ui-monospace, monospace;
+  font-weight: 300;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(6, 9, 32, 0.85);
+}
+
+.mark p {
+  margin-top: 0.9rem;
+  max-width: 26ch;
+  line-height: 1.7;
+  color: rgba(255, 241, 220, 0.62);
+}
+
+.hint {
+  left: 0;
+  right: 0;
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
+  text-align: center;
+  padding: 0 1.5rem;
+  animation-delay: 2.2s;
+}
+
+#hint {
+  color: rgba(255, 241, 220, 0.72);
+  transition: opacity 1.6s ease;
+}
+
+#hint.quiet {
+  opacity: 0.32;
+}
+
+#count {
+  margin-top: 0.6rem;
+  min-height: 1em;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+#wish {
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 1.1rem auto 0;
+  max-width: 30rem;
+}
+
+#wish input,
+#wish button,
+.sound {
+  font-family: 'Azeret Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  background: none;
+  border: none;
+}
+
+#wish input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.1rem;
+  border-bottom: 1px solid rgba(255, 194, 122, 0.35);
+  text-shadow: 0 1px 10px rgba(6, 9, 32, 0.85);
+  transition: border-color 0.3s ease;
+}
+
+#wish input::placeholder {
+  color: rgba(255, 241, 220, 0.45);
+}
+
+#wish input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+
+#wish button,
+.sound {
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  padding: 0.45rem 0.2rem;
+}
+
+#wish button:hover,
+.sound:hover {
+  color: var(--paper);
+}
+
+#wish button:focus-visible,
+.sound:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.sound {
+  position: fixed;
+  top: clamp(1.5rem, 5vh, 3.5rem);
+  right: clamp(1.5rem, 5vw, 4rem);
+  color: rgba(255, 241, 220, 0.6);
+  opacity: 0;
+  animation: rise 2.4s cubic-bezier(0.2, 0.7, 0.1, 1) 1.4s forwards;
+}
+
+.sound[aria-pressed='true'] {
+  color: var(--gold);
+}
+
+#wishes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wish {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-family: 'Italiana', serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+  color: var(--paper);
+  text-shadow: 0 0 14px rgba(255, 194, 122, 0.7), 0 0 2px rgba(255, 194, 122, 0.9);
+  will-change: transform, opacity, filter;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .hint,
+  .sound {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1030" />
+    <title>Lantern Sea</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Azeret+Mono:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      tabindex="0"
+      aria-label="Lantern Sea: an endless dusk over still water. Click the water or press Space to release a lantern."
+    ></canvas>
+
+    <header class="mark">
+      <h1>Lantern Sea</h1>
+      <p>An endless dusk, and somewhere to send what you&rsquo;re carrying.</p>
+    </header>
+
+    <button id="sound" class="sound" type="button" aria-pressed="false">Sound off</button>
+
+    <div id="wishes" aria-hidden="true"></div>
+
+    <footer class="hint">
+      <p id="hint">Click the water to release a lantern &middot; hold for more &middot; Space works too</p>
+      <form id="wish" autocomplete="off">
+        <input
+          id="wish-input"
+          maxlength="48"
+          placeholder="Or write something to let go of"
+          aria-label="Something to let go of"
+        />
+        <button type="submit">Release</button>
+      </form>
+      <p id="count" aria-live="polite"></p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
